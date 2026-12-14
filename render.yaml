@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: xadrez-com-poderes
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start

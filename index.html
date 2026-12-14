@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xadrez com Poderes</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Xadrez <span>com Poderes</span></h1>
+  </header>
+
+  <main id="home">
+    <section class="card">
+      <h2>Criar sala</h2>
+      <label>Tiros por rei na partida
+        <select id="opt-uses">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+        </select>
+      </label>
+      <label>Galick Gun liberado a partir da
+        <select id="opt-from">
+          <option value="1">jogada 1</option>
+          <option value="3">jogada 3</option>
+          <option value="5" selected>jogada 5</option>
+          <option value="10">jogada 10</option>
+        </select>
+      </label>
+      <button id="create" class="primary">Criar sala</button>
+    </section>
+
+    <section class="card">
+      <h2>Entrar numa sala</h2>
+      <label>Código da sala
+        <input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="ABC23">
+      </label>
+      <button id="join" class="primary">Entrar</button>
+    </section>
+
+    <section class="card rules">
+      <h2>Os poderes</h2>
+      <p><b class="purple">Galick Gun (rei).</b> Gasta a sua vez. Mire em qualquer lugar; as peças inimigas numa área 5×5 saem do jogo. O rei inimigo e as suas peças não sofrem dano.</p>
+      <p><b class="blue">Escudo Mugen (peão).</b> Ative junto com um movimento do peão. Ele protege o peão de 1 ataque: ninguém morre e quem atacou fica onde estava. Depois de bloquear, volta em 27 segundos. Também segura o Galick Gun.</p>
+      <p><b>Reviver (rainha).</b> Se o adversário matar a sua rainha, você tem 5 segundos para tocar em REVIVER. Ela volta para o seu lado com uma aura branca. Gasta a sua vez e vale uma vez por partida.</p>
+      <p>O resto é xadrez normal, com roque, en passant e promoção.</p>
+    </section>
+  </main>
+
+  <main id="game" hidden>
+    <div id="invite" class="card" hidden>
+      <p>Mande este link para o seu adversário:</p>
+      <div class="row">
+        <input id="link" readonly>
+        <button id="copy">Copiar</button>
+      </div>
+      <p class="muted">Código da sala: <b id="room-code"></b></p>
+    </div>
+
+    <div id="status" role="status"></div>
+    <div class="player" id="top-player"></div>
+    <div id="board-wrap">
+      <div id="board"></div>
+      <svg id="fx" viewBox="0 0 800 800" aria-hidden="true"></svg>
+    </div>
+    <div class="player" id="bottom-player"></div>
+
+    <div id="actions"></div>
+
+    <div id="end" class="card" hidden>
+      <h2 id="end-title"></h2>
+      <p id="end-reason"></p>
+      <button id="rematch" class="primary">Tabuleiro novo (revanche)</button>
+    </div>
+
+    <div class="row foot">
+      <button id="resign">Desistir</button>
+      <button id="leave">Sair da sala</button>
+    </div>
+  </main>
+
+  <div id="toast" role="alert" hidden></div>
+
+  <script src="/game.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
